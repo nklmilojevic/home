@@ -7,4 +7,3 @@ resources:
   - ./ocirepository.yaml
   - ./pvc.yaml
   - ./snapshotpolicy-local.yaml
-  - ./snapshotpolicy-r2.yaml
