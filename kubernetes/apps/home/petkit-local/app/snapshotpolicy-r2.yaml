@@ -32,9 +32,7 @@ spec:
     kind: ClusterRepository
     name: r2
   retention:
-    keepLatest: 3
-    keepHourly: 24
-    keepDaily: 7
+    keepLatest: 0
   staging:
     # miroir-local (1 replica), NOT the replicated class. kopiur otherwise
     # inherits a class whose clone needs a second leg, and DRBD fills that leg
@@ -76,4 +74,5 @@ spec:
   schedule:
     # Hash-spread; see components/kopiur/backup/snapshotschedule.yaml
     cron: "H 3 * * *"
+    suspend: true
     timezone: Europe/Belgrade

@@ -67,11 +67,18 @@ spec:
       name: kopiur-repository-secret
       namespace: kopiur-system
       key: KOPIA_PASSWORD
+  health:
+    probe:
+      # Default 30m launches a discovery Job 48x/day (~1,440x/mo) against R2.
+      # 6h still catches an unreachable bucket well before the 03:00 daily wave.
+      interval: 6h
   maintenance:
     takeoverPolicy: Force
     schedule:
       quick:
-        cron: "0 */6 * * *"
+        # R2 backups only run once daily in the 03:00 hour; quick maintenance
+        # every 6h otherwise connects to an unchanged repo 3 extra times/day.
+        cron: "0 4 * * *"
         jitter: 30m
       full:
         cron: "0 5 * * *"

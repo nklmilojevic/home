@@ -33,7 +33,6 @@ spec:
     name: r2
   retention:
     keepLatest: 3
-    keepHourly: 24
     keepDaily: 7
   staging:
     # miroir-local (1 replica), NOT the replicated class. kopiur otherwise

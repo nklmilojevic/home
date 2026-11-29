@@ -49,7 +49,6 @@ spec:
     name: r2
   retention:
     keepLatest: 3
-    keepHourly: 24
     keepDaily: 7
     keepWeekly: 4
   staging:
