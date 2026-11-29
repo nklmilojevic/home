@@ -32,7 +32,7 @@ spec:
     kind: ClusterRepository
     name: r2
   retention:
-    keepLatest: 0
+    keepLatest: 1
   staging:
     # miroir-local (1 replica), NOT the replicated class. kopiur otherwise
     # inherits a class whose clone needs a second leg, and DRBD fills that leg
