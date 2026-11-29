@@ -13,6 +13,7 @@ spec:
   values:
     config:
       repo: github://nklmilojevic/home
+      clusterPath: kubernetes/flux
       # statusChecks needs "Checks: R/W" on the App; flip to false to run
       # comments-only with the Renovate App's existing permissions.
       statusChecks: true

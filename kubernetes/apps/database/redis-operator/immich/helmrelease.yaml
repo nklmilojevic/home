@@ -10,7 +10,7 @@ spec:
   timeout: 5m
   chartRef:
     kind: OCIRepository
-    name: ot-operator-standalone
+    name: redis-immich
   install:
     crds: CreateReplace
     remediation:

@@ -2,7 +2,7 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
-  name: ot-operator-standalone
+  name: redis-forgejo
 spec:
   interval: 30m
   timeout: 60s
