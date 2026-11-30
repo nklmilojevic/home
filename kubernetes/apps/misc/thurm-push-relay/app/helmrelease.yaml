@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/nklmilojevic/thurm-push-relay
-              tag: sha-b377062@sha256:68b089db97d3268b7a4fac950ae5540222ca6d68264c390f41905d02992bdb67
+              tag: sha-5d4dc2f@sha256:d64cffc39f46467bf28fd30ad69012052510fd542f6e9b2c5b791fad6ddd6e5a
             env:
               TZ: "Europe/Belgrade"
               THURM_RELAY_LISTEN: 0.0.0.0:8080
