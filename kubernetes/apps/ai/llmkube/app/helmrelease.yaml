@@ -22,9 +22,9 @@ spec:
       resources:
         requests:
           cpu: 10m
-          memory: 78Mi
+          memory: 256Mi
         limits:
-          memory: 128Mi
+          memory: 1Gi
       podSecurityContext:
         runAsNonRoot: true
         seccompProfile:
