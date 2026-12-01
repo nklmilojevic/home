@@ -38,7 +38,7 @@ spec:
         meridian:
           type: anthropic
           baseUrl: http://meridian.ai.svc.cluster.local:3456
-          concurrency: 3
+          concurrency: 10
           apiKey:
             env: MERIDIAN_API_KEY
         cliproxyapi:

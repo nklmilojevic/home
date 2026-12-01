@@ -46,6 +46,7 @@ spec:
               MERIDIAN_PASSTHROUGH: "1"
               MERIDIAN_WORKDIR: /tmp
               MERIDIAN_NO_UPDATE_CHECK: "1"
+              MERIDIAN_MAX_CONCURRENT: "10"
               # Pi's default prompt identifies itself as a coding-agent harness and
               # Anthropic meters that as Extra Usage. The official scrub plugin
               # replaces the identity line before the SDK sees it. Installed by
