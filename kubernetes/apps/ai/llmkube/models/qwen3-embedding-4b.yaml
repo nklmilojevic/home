@@ -1,0 +1,31 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen3-embedding-4b
+spec:
+  source: https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/resolve/main/Qwen3-Embedding-4B-Q8_0.gguf
+  format: gguf
+  quantization: Q8_0
+  hardware:
+    accelerator: metal
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen3-embedding-4b
+spec:
+  modelRef: qwen3-embedding-4b
+  runtime: llamacpp
+  mode: embedding
+  replicas: 1
+  contextSize: 32768
+  parallelSlots: 4
+  batchSize: 8192
+  uBatchSize: 8192
+  extraArgs:
+    - --alias
+    - qwen3-embedding-4b
+  endpoint:
+    port: 8080
+    type: ClusterIP

@@ -15,6 +15,7 @@ resources:
   - ./victorialogs-mcp/ks.yaml
   - ./victoriametrics-mcp/ks.yaml
   - ./hermes/ks.yaml
+  - ./llmkube/ks.yaml
   - ./meridian/ks.yaml
   - ./cliproxyapi/ks.yaml
   - ./open-webui/ks.yaml

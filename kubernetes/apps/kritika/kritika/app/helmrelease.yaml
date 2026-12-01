@@ -47,6 +47,14 @@ spec:
           concurrency: 10
           apiKey:
             env: CLIPROXYAPI_API_KEY
+        knossos:
+          type: openai
+          baseUrl: http://qwen3-embedding-4b.ai.svc.cluster.local:8080/v1
+          apiKey:
+            env: KNOSSOS_API_KEY
+      embedding:
+        model: knossos/qwen3-embedding-4b
+        dims: 2560
       review:
         model: meridian/claude-sonnet-5-5
         fallback: cliproxyapi/gpt-6-luna
@@ -90,6 +98,7 @@ spec:
           secretKeyRef:
             name: kritika-secret
             key: CLIPROXYAPI_API_KEY
+      KNOSSOS_API_KEY: unused
     runner:
       runtimeClass: gvisor
     database:
@@ -116,6 +125,7 @@ spec:
         - 443
         - 8317
         - 3456
+        - 8080
     monitoring:
       serviceMonitor:
         enabled: true
