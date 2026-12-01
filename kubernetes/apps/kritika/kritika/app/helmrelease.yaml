@@ -16,6 +16,7 @@ spec:
     config:
       webUrl: https://kritika.nikola.wtf
       reviewWorkers: 10
+      indexWorkers: 4
       egress:
         allow:
           - ghcr.io
