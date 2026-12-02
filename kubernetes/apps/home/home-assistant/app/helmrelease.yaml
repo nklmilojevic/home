@@ -63,7 +63,7 @@ spec:
               allowPrivilegeEscalation: false
             image:
               repository: quay.io/nklmilojevic/home-assistant
-              tag: 2026.11.3@sha256:10a244426ec7d47b04db5436560fe603c3c1d85d71f83c409cb69821c049b56b
+              tag: 2026.12.0@sha256:4e4288895a5bdd430e757de741b2ac31636ef49d99e45c8bec7ba4656265b5f2
             env:
               TZ: "Europe/Belgrade"
             envFrom:
