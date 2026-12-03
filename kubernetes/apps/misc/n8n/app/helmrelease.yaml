@@ -28,7 +28,7 @@ spec:
               allowPrivilegeEscalation: false
             image:
               repository: ghcr.io/n8n-io/n8n
-              tag: 3.4.1@sha256:95f4fabd308669b35761ccf5b0d0a63526da06135e7e44d19d14694dbfd340be
+              tag: 3.4.3@sha256:ea94f42e49abeab5071e578052090c82d408d7aa993552b037a768f28d3f61b3
             env:
               DB_SQLITE_VACUUM_ON_STARTUP: true
               EXECUTIONS_DATA_PRUNE: true
