@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/qbittorrent
-              tag: 5.3.1@sha256:edf85943e2465177fbfe4b9f5b7b12b6a67f72618e450d5534f7cc8c271c2a76
+              tag: 5.3.1@sha256:63dbe86565ec4fd012fc7974c118b5c9e44ddbf9ba8b4b1371376d1575276891
 
             env:
               TZ: "Europe/Belgrade"

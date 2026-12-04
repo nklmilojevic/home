@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/prowlarr
-              tag: 3.1.0.5799@sha256:a99741a189d4a51307d270e55f18c726dae6dd8d778b95b63557fc5191db44d7
+              tag: 3.1.0.5799@sha256:cc3aeb3fdd4240351536539684b2ac02533392091e9d6164bd68dd888d900c01
             env:
               TZ: "Europe/Belgrade"
             resources:

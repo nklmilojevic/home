@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/tautulli
-              tag: 2.19.1@sha256:c1998371cb5e9af0f935358b8b0a2f589c636150f8b4b24b545912252bc22d9a
+              tag: 2.19.1@sha256:ec8d5a0d43b9030960ce91e4d59c5186e0fa01e20cf244826b9863a636e4e5ce
             probes:
               liveness: &probes
                 enabled: true
