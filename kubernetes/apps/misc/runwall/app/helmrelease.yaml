@@ -31,7 +31,7 @@ spec:
           app:
             image:
               repository: ghcr.io/nklmilojevic/runwall
-              tag: 0.3.0@sha256:20f2f82a93e0ca26252520db912dffbd082baf7a812d9ced91e8ce83d06b9665
+              tag: 0.3.1@sha256:1ce84724afcd34e7ec121201a73a19b0bd78c5093d08547e003bcf038c484f94
             env:
               TZ: "Europe/Belgrade"
               LISTEN_ADDR: :8080
