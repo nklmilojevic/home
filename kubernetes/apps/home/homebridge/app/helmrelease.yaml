@@ -38,7 +38,7 @@ spec:
               # jellyfin-ffmpeg included for QSV via the plugin's
               # videoProcessor option (containers repo).
               repository: quay.io/nklmilojevic/homebridge
-              tag: 2.5.1@sha256:63a879fff68165d436b30d4eee9c76567044302f5598bb2c1d8eda6e315c1d24
+              tag: 2.5.1@sha256:421f61ab1eb7f45a0a1aab20d179adbe5cfddf3d4ad827754e10d6675c9e0044
             env:
               TZ: Europe/Belgrade
             securityContext:
