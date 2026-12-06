@@ -1,6 +1,7 @@
 # Trash
 .DS_Store
 Thumbs.db
+*.profraw
 # k8s
 kubeconfig
 talosconfig
