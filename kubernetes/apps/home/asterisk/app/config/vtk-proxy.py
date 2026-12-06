@@ -28,6 +28,8 @@ CTRL_PORT = 8850        # monitor connects here (pod multus IP 10.50.0.248)
 VIDEO_PORT = 38080      # monitor sends H264 RTP here
 AUDIO_PORT = 39080
 HTTP_PORT = 8851        # cluster-internal API
+import os
+HTTP_AUTH_TOKEN = os.environ.get("VTK_PROXY_TOKEN", "")
 
 MONITOR_IP = "10.50.0.190"
 MONITOR_ENDPOINT = "640000033c9b"
@@ -854,6 +856,19 @@ def main():
     threading.Thread(target=rtp_listener, daemon=True).start()
     threading.Thread(target=audio_listener, daemon=True).start()
     AMI.start()
+    if HTTP_AUTH_TOKEN:
+        _unauthed_do_GET = Handler.do_GET
+
+        def _authed_do_GET(self):
+            if self.headers.get("Authorization") != f"Bearer {HTTP_AUTH_TOKEN}":
+                self.send_response(401)
+                self.end_headers()
+                return
+            return _unauthed_do_GET(self)
+
+        Handler.do_GET = _authed_do_GET
+    else:
+        log("WARNING: VTK_PROXY_TOKEN not set; /video and /audio endpoints are unauthenticated")
     srv = ThreadingHTTPServer(("0.0.0.0", HTTP_PORT), Handler)
     log(f"http listening on :{HTTP_PORT}")
     srv.serve_forever()

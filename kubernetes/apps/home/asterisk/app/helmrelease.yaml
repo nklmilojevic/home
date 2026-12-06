@@ -65,6 +65,9 @@ spec:
               readOnlyRootFilesystem: true
             env:
               TZ: Europe/Belgrade
+            envFrom:
+              - secretRef:
+                  name: asterisk-secrets
             resources:
               requests:
                 cpu: 10m
