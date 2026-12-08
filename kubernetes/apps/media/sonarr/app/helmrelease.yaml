@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/sonarr
-              tag: 5.0.0.3041@sha256:1c69d9b7a78181f8ec211c3ee15a402200a4376d2831f2fb3f53248ef298dcb3
+              tag: 5.0.0.3119@sha256:36f22926c1f08999ddc6a8d38039e1386cb3df5b3f803aa69f3275a5daf95122
 
             env:
               TZ: "Europe/Belgrade"
