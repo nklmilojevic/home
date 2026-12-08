@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: ghcr.io/python-roborock/local_roborock_server
-              tag: 1.2.1@sha256:0f3d0dd05f14315273df5622d43008b2665c24b2fed79277822d4c9184eab158
+              tag: 1.3.0@sha256:bf620b8799973f3666328fb22fc518597694e7663a04dab22bfc310394cdfccc
             probes:
               liveness: &probes
                 enabled: true
