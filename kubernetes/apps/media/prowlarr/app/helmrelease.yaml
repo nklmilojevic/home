@@ -14,7 +14,7 @@ spec:
   values:
     controllers:
       prowlarr:
-        replicas: 1
+        replicas: 0
         containers:
           app:
             image:

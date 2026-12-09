@@ -1,0 +1,112 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: telecine
+  namespace: media
+spec:
+  interval: 5m
+  # renovate: registryUrl=http://bjw-s.github.io/helm-charts/
+  chartRef:
+    kind: OCIRepository
+    name: telecine
+  values:
+    controllers:
+      telecine:
+        replicas: 1
+        containers:
+          app:
+            image:
+              repository: ghcr.io/nklmilojevic/telecine
+              tag: 0.1.1@sha256:c59d8e38c90c5c88246f513b532115076f54cb84f809affc652b622049e4072e
+            env:
+              TZ: "Europe/Belgrade"
+              TELECINE_PORT: "8080"
+              TELECINE_SONARR_PORT: "8989"
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /ping
+                    port: 8080
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /ping
+                    port: 8080
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /ping
+                    port: 8080
+                  failureThreshold: 30
+                  periodSeconds: 10
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+        pod:
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+
+    service:
+      app:
+        controller: telecine
+        ports:
+          http:
+            port: &port 8080
+          sonarr:
+            port: 8989
+
+    route:
+      app:
+        hostnames:
+          - "{{ .Release.Name }}.nikola.wtf"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: telecine
+                port: *port
+
+    persistence:
+      config:
+        existingClaim: "{{ .Release.Name }}-config"
+      tmp:
+        type: emptyDir
+      media:
+        enabled: true
+        type: custom
+        volumeSpec:
+          nfs:
+            server: "10.5.0.10"
+            path: "/media"
+        globalMounts:
+          - path: "/media"
