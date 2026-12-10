@@ -15,3 +15,9 @@ spec:
       ensure: present
     - name: vchord
       ensure: present
+  permissions:
+    connect:
+      - name: kritika_app
+        type: grant
+      - name: kritika_runner
+        type: grant
