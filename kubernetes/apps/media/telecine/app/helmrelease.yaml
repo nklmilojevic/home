@@ -19,11 +19,13 @@ spec:
           app:
             image:
               repository: ghcr.io/nklmilojevic/telecine
-              tag: 0.1.1@sha256:c59d8e38c90c5c88246f513b532115076f54cb84f809affc652b622049e4072e
+              tag: 0.1.2@sha256:028f98f420aed225e2189330c3f57eabd973b3eed8e0fc8e0e0f8037d2042858
             env:
               TZ: "Europe/Belgrade"
+              GOMEMLIMIT: "400MiB"
               TELECINE_PORT: "8080"
               TELECINE_SONARR_PORT: "8989"
+              TELECINE_APPLICATION_URL: "https://telecine.nikola.wtf"
             probes:
               liveness:
                 enabled: true
@@ -59,7 +61,7 @@ spec:
                 cpu: 10m
                 memory: 64Mi
               limits:
-                memory: 256Mi
+                memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

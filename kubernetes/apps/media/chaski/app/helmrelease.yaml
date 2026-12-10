@@ -93,3 +93,52 @@ spec:
             <b>Client:</b> {{ . }}{{ end }}{{ with .payload.series.imdbId }}
             https://www.imdb.com/title/{{ . }}/{{ end }}{{ with .payload.applicationUrl }}
             <a href="{{ . }}/series/{{ $.payload.series.titleSlug }}">Open in Sonarr</a>{{ end }}
+        # POST target for Telecine (unified movies + TV): http://chaski.media.svc.cluster.local:8080/hooks/telecine
+        # eventTypes: Grab, Download (import), Download+isUpgrade, Rename, MovieAdded, SeriesAdd, ManualInteractionRequired
+        telecine:
+          target: telegram
+          whenExpr: payload.eventType in ["Grab", "Download", "Rename", "MovieAdded", "SeriesAdd", "ManualInteractionRequired"]
+          params:
+            format: html
+          title: >-
+            {{- if eq .payload.eventType "ManualInteractionRequired" -}}
+            ⚠️ Telecine — Manual Interaction Required
+            {{- else if eq .payload.eventType "MovieAdded" -}}
+            ➕ Movie Added to Library
+            {{- else if eq .payload.eventType "SeriesAdd" -}}
+            ➕ Series Added to Library
+            {{- else if .payload.movie -}}
+              {{- if eq .payload.eventType "Grab" -}}
+              ⬇️ Movie Grabbed
+              {{- else if eq .payload.eventType "Rename" -}}
+              🏷️ Movie Renamed
+              {{- else if .payload.isUpgrade -}}
+              ⬆️ Movie Upgraded
+              {{- else -}}
+              ✅ Movie Imported
+              {{- end -}}
+            {{- else -}}
+              {{- if eq .payload.eventType "Grab" -}}
+              ⬇️ Episode Grabbed
+              {{- else if eq .payload.eventType "Rename" -}}
+              🏷️ Series Renamed
+              {{- else if .payload.isUpgrade -}}
+              ⬆️ Episode Upgraded
+              {{- else -}}
+              ✅ Episode Imported
+              {{- end -}}
+            {{- end -}}
+          message: |-
+            {{- if .payload.movie -}}
+            <b>{{ .payload.movie.title }} ({{ .payload.movie.year }})</b>{{ with .payload.movie.overview }}
+            {{ . }}{{ end }}{{ with .payload.downloadClient }}
+            <b>Client:</b> {{ . }}{{ end }}{{ with .payload.movie.imdbId }}
+            https://www.imdb.com/title/{{ . }}/{{ end }}{{ with .payload.applicationUrl }}
+            <a href="{{ . }}/movies/{{ $.payload.movie.id }}">Open in Telecine</a>{{ end }}
+            {{- else if .payload.series -}}
+            <b>{{ .payload.series.title }}{{ with .payload.episodes }} — {{ if eq (len .) 1 }}{{ printf "S%02dE%02d" (toInt (index . 0).seasonNumber) (toInt (index . 0).episodeNumber) }}{{ else }}{{ len . }} episodes{{ end }}{{ end }}</b>{{ with .payload.episodes }}{{ if eq (len .) 1 }}
+            {{ (index . 0).title }}{{ end }}{{ end }}{{ with .payload.downloadClient }}
+            <b>Client:</b> {{ . }}{{ end }}{{ with .payload.series.imdbId }}
+            https://www.imdb.com/title/{{ . }}/{{ end }}{{ with .payload.applicationUrl }}
+            <a href="{{ . }}/series/{{ $.payload.series.id }}">Open in Telecine</a>{{ end }}
+            {{- end -}}
