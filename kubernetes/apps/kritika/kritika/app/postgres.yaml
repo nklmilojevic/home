@@ -11,7 +11,7 @@ spec:
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1@sha256:c7672bc011351a587cc292a94aac7eeebb593ed2e120077bd9c9944c9467db93
   primaryUpdateStrategy: unsupervised
   storage:
-    size: 5Gi
+    size: 10Gi
     storageClass: miroir
   enableSuperuserAccess: false
   postgresql:
