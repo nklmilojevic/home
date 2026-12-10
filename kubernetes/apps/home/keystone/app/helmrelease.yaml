@@ -1,0 +1,174 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: keystone
+  namespace: home
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: keystone
+  values:
+    defaultPodOptions:
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: keystone
+
+    controllers:
+      keystone:
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+
+        pod:
+          annotations:
+            k8s.v1.cni.cncf.io/networks: |
+              [{
+                "name": "multus-host",
+                "namespace": "network",
+                "ips": ["10.5.0.208/24"],
+                "mac": "02:4b:53:54:00:01"
+              }]
+
+        containers:
+          app:
+            image:
+              repository: ghcr.io/seearms/keystone-aio
+              tag: 0.1.13-intel@sha256:748a2faf81aabe076a11fd6478c962c4091e6c7cb1495c475bd69a1d4d84506b
+            env:
+              TZ: Europe/Belgrade
+              KEYSTONE_CONFIG: /config/config.yaml
+              KEYSTONE_CONTROLLER_HOST: "10.5.0.1"
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: &port 8088
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 60
+            resources:
+              claims:
+                - name: gpu
+              requests:
+                cpu: 200m
+                memory: 2Gi
+              limits:
+                memory: 8Gi
+
+    configMaps:
+      config:
+        data:
+          config.yaml: |
+            state_dir: /data/state
+            log_level: INFO
+
+            controller:
+              host: 10.5.0.1
+              control_port: 7442
+              search_port: 7443
+              media_port: 7444
+              control_profile: device-service
+              auto_pin_tls: true
+
+            device:
+              hostname: keystone
+              mgmt_port: 8080
+              discovery_enabled: true
+              advertise_ip: 10.5.0.208
+              sync_postgres_password: true
+
+            vision:
+              provider: openai-compatible
+              base_url: http://qwen35-4b-vision.ai.svc.cluster.local:8080/v1
+              model: qwen35-4b-vision
+              structured_output: json_schema
+              timeout_seconds: 75
+              max_tokens: 220
+              max_image_side: 960
+              max_frames: 3
+              max_concurrency: 1
+              extra_body:
+                chat_template_kwargs:
+                  enable_thinking: false
+
+            acceleration:
+              enabled: true
+              provider: auto
+              openvino_device: GPU
+              openvino_precision: FP16
+              openvino_gpu_large_allocations: true
+              ffmpeg_hwaccel: auto
+
+            embeddings:
+              enabled: true
+              backend: clip
+              model: openai-vit-l-14
+              auto_download: true
+              quantization: fp32
+              lazy_text_model: true
+              threads: 4
+
+            faces:
+              enabled: true
+              native_protect: true
+
+            lpr:
+              enabled: true
+              native_protect: true
+              plate_formats: []
+
+            web:
+              enabled: true
+              bind_host: 0.0.0.0
+              port: 8088
+
+    service:
+      app:
+        controller: keystone
+        ports:
+          http:
+            port: *port
+            primary: true
+
+    route:
+      app:
+        hostnames:
+          - "{{ .Release.Name }}.nikola.wtf"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+
+    persistence:
+      data:
+        existingClaim: keystone-data
+        globalMounts:
+          - path: /data
+      config:
+        type: configMap
+        identifier: config
+        globalMounts:
+          - path: /config/config.yaml
+            subPath: config.yaml
+            readOnly: true

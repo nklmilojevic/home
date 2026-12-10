@@ -1,0 +1,24 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen35-4b-vision
+spec:
+  source: /Users/nkl/.omlx/models/qwen35-4b-vision
+  format: mlx
+  quantization: 4bit
+  hardware:
+    accelerator: metal
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen35-4b-vision
+spec:
+  modelRef: qwen35-4b-vision
+  runtime: omlx
+  mode: chat
+  replicas: 1
+  endpoint:
+    port: 8080
+    type: ClusterIP
