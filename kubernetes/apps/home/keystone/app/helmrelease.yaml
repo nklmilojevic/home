@@ -123,11 +123,17 @@ spec:
               auto_download: true
               quantization: fp32
               lazy_text_model: true
+              retroactive_processing: true
               threads: 4
 
             faces:
               enabled: true
               native_protect: true
+
+            enhance:
+              enabled: true
+              backend: gfpgan
+              auto_download: true
 
             lpr:
               enabled: true
