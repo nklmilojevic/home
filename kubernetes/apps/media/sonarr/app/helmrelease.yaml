@@ -14,7 +14,7 @@ spec:
   values:
     controllers:
       sonarr:
-        replicas: 1
+        replicas: 0
 
         containers:
           app:
