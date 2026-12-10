@@ -8,7 +8,6 @@ spec:
   components:
     - ../../../../components/kopiur/volume
     - ../../../../components/kopiur/backup
-    - ../../../../components/zeroscaler
   targetNamespace: media
   commonMetadata:
     labels:
