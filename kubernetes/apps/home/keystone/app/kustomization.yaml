@@ -6,3 +6,28 @@ resources:
   - ./helmrelease.yaml
   - ./ocirepository.yaml
   - ./resourceclaimtemplate.yaml
+patches:
+  - target:
+      group: kopiur.home-operations.com
+      kind: SnapshotPolicy
+    patch: |-
+      - op: add
+        path: /spec/mover/securityContext/capabilities
+        value:
+          drop:
+            - ALL
+          add:
+            - DAC_OVERRIDE
+  - target:
+      group: kopiur.home-operations.com
+      kind: Restore
+    patch: |-
+      - op: add
+        path: /spec/mover/securityContext/capabilities
+        value:
+          drop:
+            - ALL
+          add:
+            - DAC_OVERRIDE
+            - CHOWN
+            - FOWNER
