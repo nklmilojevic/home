@@ -15,7 +15,7 @@ spec:
   values:
     controllers:
       radarr:
-        replicas: 0
+        replicas: 1
 
         containers:
           app:
