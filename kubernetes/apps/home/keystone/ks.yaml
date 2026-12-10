@@ -34,5 +34,5 @@ spec:
       APP: *app
       KOPIUR_CLAIM: keystone-data
       KOPIUR_CAPACITY: 10Gi
-      APP_UID: "10001"
-      APP_GID: "10001"
+      APP_UID: "0"
+      APP_GID: "0"
