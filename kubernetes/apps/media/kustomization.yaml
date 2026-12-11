@@ -11,7 +11,7 @@ resources:
   - ./cobalt-web/ks.yaml
   - ./sonarr/ks.yaml
   - ./radarr/ks.yaml
-  - ./telecine/ks.yaml
+  # - ./telecine/ks.yaml
   - ./bazarr/ks.yaml
   - ./plex/ks.yaml
   - ./jellyfin/ks.yaml
