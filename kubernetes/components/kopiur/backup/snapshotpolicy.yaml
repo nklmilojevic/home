@@ -16,6 +16,11 @@ spec:
       metadataCacheSizeMb: 2000
       mode: Persistent
       storageClassName: "${KOPIUR_CACHE_SNAPSHOTCLASS:-miroir-cache}"
+    resources:
+      requests:
+        memory: 256Mi
+      limits:
+        memory: 2Gi
     securityContext:
       runAsUser: ${APP_UID:-1000}
       runAsGroup: ${APP_GID:-1000}

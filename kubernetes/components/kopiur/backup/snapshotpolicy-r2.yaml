@@ -41,6 +41,11 @@ spec:
       capacity: "${KOPIUR_CACHE_CAPACITY:-5Gi}"
       mode: Ephemeral
       storageClassName: "${KOPIUR_CACHE_SNAPSHOTCLASS:-openebs-hostpath}"
+    resources:
+      requests:
+        memory: 256Mi
+      limits:
+        memory: 2Gi
     securityContext:
       runAsUser: ${APP_UID:-1000}
       runAsGroup: ${APP_GID:-1000}
