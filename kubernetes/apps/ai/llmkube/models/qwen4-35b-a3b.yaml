@@ -1,0 +1,24 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen4-35b-a3b
+spec:
+  source: /Users/nkl/.omlx/models/qwen4-35b-a3b
+  format: mlx
+  quantization: 3bit
+  hardware:
+    accelerator: metal
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen4-35b-a3b
+spec:
+  modelRef: qwen4-35b-a3b
+  runtime: omlx
+  mode: chat
+  replicas: 1
+  endpoint:
+    port: 8080
+    type: ClusterIP

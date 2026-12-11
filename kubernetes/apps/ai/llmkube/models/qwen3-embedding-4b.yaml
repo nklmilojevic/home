@@ -19,10 +19,10 @@ spec:
   runtime: llamacpp
   mode: embedding
   replicas: 1
-  contextSize: 32768
-  parallelSlots: 4
-  batchSize: 8192
-  uBatchSize: 8192
+  contextSize: 8192
+  parallelSlots: 2
+  batchSize: 4096
+  uBatchSize: 4096
   endpoint:
     port: 8080
     type: ClusterIP

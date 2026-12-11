@@ -5,3 +5,4 @@ namespace: ai
 resources:
   - ./qwen3-embedding-4b.yaml
   - ./qwen35-4b-vision.yaml
+  - ./qwen4-35b-a3b.yaml
