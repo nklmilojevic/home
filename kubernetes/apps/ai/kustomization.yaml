@@ -22,3 +22,4 @@ resources:
   - ./vikunja/ks.yaml
   - ./n8n-mcp/ks.yaml
   - ./runwall-mcp/ks.yaml
+  - ./spotify-mcp/ks.yaml

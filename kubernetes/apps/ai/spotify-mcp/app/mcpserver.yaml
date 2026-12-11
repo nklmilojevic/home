@@ -1,0 +1,67 @@
+---
+# yaml-language-server: $schema=https://kube-schemas.pages.dev/toolhive.stacklok.dev/mcpserver_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: spotify-mcp
+spec:
+  groupRef:
+    name: mcp-tools
+  image: quay.io/nklmilojevic/spotify-mcp:0.9.2@sha256:02672b7311fe7f269acbcfb04d277266c595f1f27eb61d7d11db16fdcda85220
+  transport: stdio
+  proxyMode: streamable-http
+  env:
+    - name: SPOTIFY_REDIRECT_URI
+      value: http://127.0.0.1:8888
+  resources:
+    requests:
+      cpu: 10m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  podTemplateSpec:
+    spec:
+      initContainers:
+        - name: seed-token
+          image: quay.io/nklmilojevic/spotify-mcp:0.9.2@sha256:02672b7311fe7f269acbcfb04d277266c595f1f27eb61d7d11db16fdcda85220
+          command:
+            - /bin/sh
+            - -c
+            - cp /seed/token_cache /config/.cache
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: seed
+              mountPath: /seed
+              readOnly: true
+      containers:
+        - name: mcp
+          env:
+            - name: SPOTIFY_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: spotify-mcp-secret
+                  key: SPOTIFY_CLIENT_ID
+            - name: SPOTIFY_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: spotify-mcp-secret
+                  key: SPOTIFY_CLIENT_SECRET
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: tmpfs
+              mountPath: /tmp
+      volumes:
+        - name: config
+          emptyDir:
+            sizeLimit: 16Mi
+        - name: tmpfs
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: seed
+          secret:
+            secretName: spotify-mcp-secret
+            items:
+              - key: token_cache
+                path: token_cache
