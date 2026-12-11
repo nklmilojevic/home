@@ -35,7 +35,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/esphome
-              tag: 2026.11.2@sha256:ff6ed882adbac0fb951401b5b19d1f1b23b47f6c2b631e00bfe80fffbcd84529
+              tag: 2026.11.3@sha256:2f356eaee495b02f156d066f714fd3e8f88d80862a58479a85a83d836d47494b
             probes:
               liveness:
                 enabled: false
