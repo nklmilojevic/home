@@ -18,3 +18,14 @@ spec:
     type: anonymous
   outgoingAuth:
     source: discovered
+  podTemplateSpec:
+    spec:
+      containers:
+        - name: vmcp
+          volumeMounts:
+            - name: tmpfs
+              mountPath: /tmp
+      volumes:
+        - name: tmpfs
+          emptyDir:
+            sizeLimit: 64Mi
