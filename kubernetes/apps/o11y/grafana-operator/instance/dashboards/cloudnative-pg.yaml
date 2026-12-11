@@ -16,4 +16,4 @@ spec:
   # renovate: dashboardName="CloudNativePG"
   grafanaCom:
     id: 20417
-    revision: 4
+    revision: 5
