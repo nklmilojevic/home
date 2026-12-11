@@ -48,6 +48,13 @@ spec:
           concurrency: 10
           apiKey:
             env: CLIPROXYAPI_API_KEY
+        gemini:
+          type: openai
+          baseUrl: https://generativelanguage.googleapis.com/v1beta/openai
+          concurrency: 4
+          retries: 2
+          apiKey:
+            env: GEMINI_API_KEY
         knossos:
           type: openai
           baseUrl: http://qwen3-embedding-4b.ai.svc.cluster.local:8080/v1
@@ -99,6 +106,11 @@ spec:
           secretKeyRef:
             name: kritika-secret
             key: CLIPROXYAPI_API_KEY
+      GEMINI_API_KEY:
+        valueFrom:
+          secretKeyRef:
+            name: kritika-secret
+            key: GEMINI_API_KEY
       KNOSSOS_API_KEY: unused
     runner:
       runtimeClass: gvisor
