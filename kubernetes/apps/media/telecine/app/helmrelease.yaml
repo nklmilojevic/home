@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/nklmilojevic/telecine
-              tag: 0.2.2@sha256:41463c950afcfd388356567786896ed23b72737280bfb56a32797ee5f56bac64
+              tag: 0.3.0@sha256:989add754c04177073f00f70ccfc6580b44dd146cc29141df27a875e7dff7021
             env:
               TZ: "Europe/Belgrade"
               GOMEMLIMIT: "400MiB"
