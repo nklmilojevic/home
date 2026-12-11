@@ -9,6 +9,7 @@ spec:
   quantization: 3bit
   hardware:
     accelerator: metal
+    memoryBudget: 48Gi
 ---
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
