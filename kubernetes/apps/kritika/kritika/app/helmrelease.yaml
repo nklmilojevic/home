@@ -68,6 +68,9 @@ spec:
         fallback: cliproxyapi/gpt-6-luna
         effort: medium
         diagram: true
+        incremental: 200
+      trigger:
+        settle: 5m
       confidence:
         model: cliproxyapi/gpt-6-luna
         effort: low
