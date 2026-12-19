@@ -9,3 +9,12 @@ resources:
   - ./pvc.yaml
   - ./snapshotpolicy-local.yaml
   - ./snapshotpolicy-r2.yaml
+patches:
+  # Keep extra headroom on the persistent config backup cache only.
+  - target:
+      kind: SnapshotPolicy
+      name: '\$\{APP\}-local'
+    patch: |
+      - op: replace
+        path: /spec/mover/cache/capacity
+        value: 10Gi

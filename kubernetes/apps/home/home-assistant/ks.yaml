@@ -29,15 +29,6 @@ spec:
   interval: 30m
   retryInterval: 1m
   timeout: 5m
-  patches:
-    # Keep extra headroom on the persistent config backup cache only.
-    - target:
-        kind: SnapshotPolicy
-        name: '\$\{APP\}-local'
-      patch: |
-        - op: replace
-          path: /spec/mover/cache/capacity
-          value: 10Gi
   postBuild:
     substitute:
       APP: *app
