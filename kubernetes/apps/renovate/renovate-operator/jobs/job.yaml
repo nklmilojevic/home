@@ -35,7 +35,7 @@ spec:
   extraVolumeMounts:
     - name: nix
       mountPath: /nix
-  image: ghcr.io/renovatebot/renovate:45.43.7
+  image: ghcr.io/renovatebot/renovate:45.43.8
   parallelism: 3
   provider:
     name: github
