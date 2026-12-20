@@ -39,7 +39,8 @@ spec:
       minDuration: 2h
   moverDefaults:
     cache:
-      capacity: 20Gi
+      # Full maintenance nearly fills the 20Gi cache while compacting indexes.
+      capacity: 40Gi
       mode: Persistent
       storageClassName: miroir-cache
   scheduleDefaults:
