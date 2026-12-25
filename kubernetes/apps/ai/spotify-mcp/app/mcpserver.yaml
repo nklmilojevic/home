@@ -7,7 +7,7 @@ metadata:
 spec:
   groupRef:
     name: mcp-tools
-  image: quay.io/nklmilojevic/spotify-mcp:0.9.2@sha256:02672b7311fe7f269acbcfb04d277266c595f1f27eb61d7d11db16fdcda85220
+  image: quay.io/nklmilojevic/spotify-mcp:0.9.3@sha256:d3eced1f947117d8c629c4f9ddc7dae1e575e63ba0ba21e742e1a2969746fe91
   transport: stdio
   proxyMode: streamable-http
   env:
@@ -23,7 +23,7 @@ spec:
     spec:
       initContainers:
         - name: seed-token
-          image: quay.io/nklmilojevic/spotify-mcp:0.9.2@sha256:02672b7311fe7f269acbcfb04d277266c595f1f27eb61d7d11db16fdcda85220
+          image: quay.io/nklmilojevic/spotify-mcp:0.9.3@sha256:d3eced1f947117d8c629c4f9ddc7dae1e575e63ba0ba21e742e1a2969746fe91
           command:
             - /bin/sh
             - -c
