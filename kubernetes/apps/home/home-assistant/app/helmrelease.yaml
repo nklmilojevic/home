@@ -86,7 +86,7 @@ spec:
           openssh:
             image:
               repository: quay.io/nklmilojevic/openssh
-              tag: 3.25.0@sha256:e70ed166b026eafc05c545ae2c86f861a1a1ee4afa0d837cb0c96f8487e4878d
+              tag: 3.25.1@sha256:2d5cbc78e29d91b92ed1a0f7a12f928d2cbb1f54d8a16f0c9762358f82e30534
             env:
               TZ: "Europe/Belgrade"
               PUBLIC_KEY: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICrYywYsK/kocVOa48LjaOR2X10g7lwsB1PtkyBJX800 id_ed25519"
