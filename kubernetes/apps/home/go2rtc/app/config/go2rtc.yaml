@@ -26,7 +26,12 @@ streams:
   # #input= handling would have to be taken on trust. Opus because the consumer
   # is the WebRTC card.
   intercom_ds1:
-    - ffmpeg:http://asterisk.home.svc.cluster.local:8851/video?ds=1#video=copy
+    - >-
+      exec:ffmpeg -hide_banner -loglevel error
+      -fflags nobuffer -flags low_delay
+      -i http://asterisk.home.svc.cluster.local:8851/video?ds=1
+      -c:v copy -an -rtsp_transport tcp
+      -f rtsp {output}#timeout=15
     - >-
       exec:ffmpeg -hide_banner -loglevel error
       -f mulaw -ar 8000 -ac 1

@@ -27,7 +27,7 @@ spec:
                 memory: 16Mi
             image:
               repository: docker.io/library/busybox
-              tag: latest@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+              tag: latest@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
             command:
               - "sh"
               - "-c"
@@ -47,7 +47,7 @@ spec:
               allowPrivilegeEscalation: false
             image:
               repository: docker.io/mikefarah/yq
-              tag: "4@sha256:7834187596ad56fd5a81436114e0b0b9dd54c91bb43946d1f7145b2be5f9c3d2"
+              tag: "4@sha256:fa87b3ad7c976c0bed64906caf15d7038da29b47d70259a613aa7694de6dc71b"
             command:
               - sh
               - -c
@@ -80,7 +80,7 @@ spec:
                 mkdir -p /opt/data/.local/bin /opt/data/.local/go
 
                 # renovate: datasource=github-releases depName=cli/cli
-                GH_VERSION=v2.107.0
+                GH_VERSION=v2.108.0
                 if [ "$$(/opt/data/.local/bin/gh --version 2>/dev/null | head -n1 | cut -d' ' -f3)" != "$${GH_VERSION#v}" ]; then
                   cd /tmp
                   curl -fsSL "https://github.com/cli/cli/releases/download/$${GH_VERSION}/gh_$${GH_VERSION#v}_linux_amd64.tar.gz" -o gh.tar.gz

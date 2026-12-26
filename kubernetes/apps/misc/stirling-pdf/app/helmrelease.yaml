@@ -19,7 +19,7 @@ spec:
               allowPrivilegeEscalation: false
             image:
               repository: ghcr.io/stirling-tools/s-pdf
-              tag: 3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a
+              tag: 3.6.3@sha256:140fb187a1a4d6b3fc2d10713c24c52eced6f0898743ce277a77d14ca57d8667
             env:
               TZ: "Europe/Belgrade"
               DOCKER_ENABLE_SECURITY: "false"
