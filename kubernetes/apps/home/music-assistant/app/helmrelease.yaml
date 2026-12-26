@@ -4,11 +4,21 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: music-assistant
+  labels:
+    flux.home/helm-defaults: skip
 spec:
   interval: 30m
   chartRef:
     kind: OCIRepository
     name: music-assistant
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    timeout: 15m
+    strategy:
+      name: RetryOnFailure
 
   values:
     controllers:
@@ -85,7 +95,15 @@ spec:
                   failureThreshold: 5
               readiness: *probes
               startup:
-                enabled: false
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 60
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
