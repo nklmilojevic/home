@@ -33,7 +33,7 @@ spec:
               allowPrivilegeEscalation: false
             image:
               repository: ghcr.io/taxel/plextraktsync
-              tag: 0.35.24@sha256:d6932dcf5fb80f5ac15d81c680fb29fd7779031077f095eb82d6c884becede85
+              tag: 0.36.1@sha256:87f60a340cc690e4545d58feee6fbd015fdd63d6a64f0dc6eb471604de73247f
             args:
               - watch
             env:
