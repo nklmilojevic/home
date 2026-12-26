@@ -15,11 +15,10 @@ This is a Kubernetes homelab repository using Flux CD for GitOps. Every app live
 
 ## GitOps Mutation Boundary
 
-- All persistent cluster changes MUST be made in this repository, committed, pushed, and reconciled by Flux.
-- NEVER use `kubectl apply`, `kubectl create`, `kubectl delete`, `kubectl edit`, `kubectl patch`, `kubectl replace`, or `kubectl rollout restart`.
-- NEVER apply locally rendered manifests or imperatively create Flux resources. `kubectl` is read-only for inspection and verification except for the explicitly sanctioned operations below.
-- Creating an ad-hoc kopiur `Snapshot` (see "Useful Commands") is sanctioned: it is a one-shot object that nothing in Git owns, so there is no drift for Flux to fight.
-- After pushing desired state, use `just kube reconcile` to request reconciliation through Flux.
+- Persistent cluster configuration changes should be made in this repository, committed, pushed, and reconciled by Flux rather than creating GitOps drift on Flux-managed manifests.
+- Operational and recovery `kubectl` actions that do not create persistent drift (such as `kubectl delete pod` to unblock a stuck pod or `kubectl rollout restart`) are allowed when needed.
+- Only trigger an ad-hoc kopiur `Snapshot` (see "Useful Commands") when explicitly asked.
+- Flux reconciles automatically via webhook; use `just kube reconcile` only when forcing a manual sync.
 
 ### Maintainer-Approved DRBD Recovery Exception
 
