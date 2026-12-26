@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/bazarr
-              tag: 1.6.2@sha256:e89d86c496cf11c23e2626c0fe250c03eb07f32dcdc294c92bae4047c2aa2682
+              tag: 1.6.3@sha256:1ce8ff0e433a71d40df7cbfd07b2118f98fe305fccd7f9a06761d40f9632f9eb
             env:
               TZ: "Europe/Belgrade"
             resources:
