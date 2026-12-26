@@ -148,14 +148,6 @@ cluster:
     image: registry.k8s.io/kube-controller-manager:{{ ENV.KUBERNETES_VERSION }}
   coreDNS:
     disabled: true
-  etcd:
-    advertisedSubnets:
-      - 10.40.0.0/24
-    ca:
-      crt: ref+op://homecluster/talos/CLUSTER_ETCD_CA_CRT
-      key: ref+op://homecluster/talos/CLUSTER_ETCD_CA_KEY
-    extraArgs:
-      listen-metrics-urls: http://0.0.0.0:2381
   proxy:
     disabled: true
     image: registry.k8s.io/kube-proxy:{{ ENV.KUBERNETES_VERSION }}
@@ -235,3 +227,24 @@ provisioning:
   diskSelector:
     match: disk.transport == "nvme" && !system_disk
   minSize: 1TB
+{% if ENV.CONTROLPLANE %}
+
+# --- etcd CA and member configuration ---
+# Talos 1.15 deprecated .cluster.etcd in favour of these typed documents
+# (the deprecated field and its replacements are mutually exclusive).
+# The 1Password refs stay base64-encoded for talos/talsecret.yaml.j2;
+# `just talos render-config` decodes issuingCA.{cert,key} to PEM in-memory.
+---
+apiVersion: v1alpha1
+kind: EtcdCAConfig
+issuingCA:
+  cert: ref+op://homecluster/talos/CLUSTER_ETCD_CA_CRT
+  key: ref+op://homecluster/talos/CLUSTER_ETCD_CA_KEY
+---
+apiVersion: v1alpha1
+kind: EtcdMemberConfig
+advertisedSubnets:
+  - 10.40.0.0/24
+extraArgs:
+  listen-metrics-urls: http://0.0.0.0:2381
+{% endif %}
