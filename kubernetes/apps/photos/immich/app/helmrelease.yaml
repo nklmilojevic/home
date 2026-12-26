@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/immich-app/immich-server
-              tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+              tag: v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
             env:
               TZ: "Europe/Belgrade"
               IMMICH_MEDIA_LOCATION: &mediaLocation /library
@@ -42,8 +42,6 @@ spec:
                     name: immich-pg-app
                     key: uri
               REDIS_HOSTNAME: redis-immich.database.svc.cluster.local
-              # Workaround for immich-app/immich#33466 (fixed in #33488): default "::" breaks OTel PrometheusExporter URL parsing in v3.4.2
-              IMMICH_HOST: "0.0.0.0"
               IMMICH_TELEMETRY_INCLUDE: all
             securityContext:
               allowPrivilegeEscalation: false
@@ -63,7 +61,7 @@ spec:
           app:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v3.4.3-openvino@sha256:6f28fddebf819cd1f3e205773789459a622fdfdb2e3d0a76677c7fc26ba1d62e
+              tag: v4.0.1-openvino@sha256:c2134c95f5c721825a799852f27be7399bbb3fe84744425dc24ee9c998017ff4
             env:
               TZ: "Europe/Belgrade"
               IMMICH_MEDIA_LOCATION: *mediaLocation
@@ -177,6 +175,9 @@ spec:
               - path:
                   type: PathPrefix
                   value: /api/oauth
+              - path:
+                  type: PathPrefix
+                  value: /api/passkeys
               - path:
                   type: PathPrefix
                   value: /api/users
