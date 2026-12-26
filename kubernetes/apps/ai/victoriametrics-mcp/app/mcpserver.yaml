@@ -8,6 +8,7 @@ spec:
   groupRef:
     name: mcp-tools
   image: ghcr.io/victoriametrics/mcp-victoriametrics:v1.23.0@sha256:b3a829204e7e3e900b8c10adff8d956598ecced54d13ceb5a109638c046348cc
+  backendReplicas: 0
   transport: streamable-http
   mcpPort: 8080
   env:
