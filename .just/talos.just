@@ -18,7 +18,9 @@ render-config node:
     export SCHEMATIC="$(just talos schematic-id)"
     export TALOS_VERSION="$(yq -e '.spec.talos.version' "{{ tuppr_dir }}/talosupgrade.yaml")"
     export KUBERNETES_VERSION="$(yq -e '.spec.kubernetes.version' "{{ tuppr_dir }}/kubernetesupgrade.yaml")"
-    talosctl machineconfig patch <(just template "{{ talos_dir }}/machineconfig.yaml.j2") \
+    talosctl machineconfig patch \
+        <(just template "{{ talos_dir }}/machineconfig.yaml.j2" \
+            | yq 'with(select(.kind == "EtcdCAConfig"); .issuingCA.cert |= @base64d | .issuingCA.key |= @base64d)') \
         -p @<(just template "{{ talos_dir }}/nodes/{{ node }}.yaml.j2")
 
 # Apply Talos config to a node [node] [args...]
