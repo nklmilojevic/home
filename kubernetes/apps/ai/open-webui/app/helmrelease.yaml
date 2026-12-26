@@ -5,11 +5,20 @@ kind: HelmRelease
 metadata:
   name: &app open-webui
   namespace: ai
+  labels:
+    flux.home/helm-defaults: skip
 spec:
   interval: 5m
   chartRef:
     kind: OCIRepository
     name: open-webui
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    strategy:
+      name: RetryOnFailure
   values:
     defaultPodOptions:
       automountServiceAccountToken: false
