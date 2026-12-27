@@ -24,6 +24,9 @@ spec:
       versitygw:
         annotations:
           secret.reloader.stakater.com/reload: versitygw-secret
+        pod:
+          annotations:
+            ops.nikola.wtf/restarted-at: "2026-12-27T03:34:37Z"
         containers:
           app:
             image:
