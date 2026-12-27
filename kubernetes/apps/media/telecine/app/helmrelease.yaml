@@ -14,7 +14,7 @@ spec:
   values:
     controllers:
       telecine:
-        replicas: 1
+        replicas: 0
         containers:
           app:
             image:
