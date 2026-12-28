@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/radarr
-              tag: 7.1.2.11103@sha256:21847ecd15b227719e4180f86f1cc434e507cc5b17fa36c2301349aac30ce7aa
+              tag: 7.2.0.11156@sha256:bae056632462ea52e32e9c7d7f4c663c02d4d08da226a9e775e67a3933533a1c
             env:
               TZ: "Europe/Belgrade"
               PUID: "1000"
