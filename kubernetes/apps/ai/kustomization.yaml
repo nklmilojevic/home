@@ -10,6 +10,7 @@ resources:
   - ./atuin-ai/ks.yaml
   - ./grafana-mcp/ks.yaml
   - ./ha-mcp/ks.yaml
+  - ./immich-mcp/ks.yaml
   - ./kubesearch-mcp/ks.yaml
   - ./unifi-mcp/ks.yaml
   - ./victorialogs-mcp/ks.yaml

@@ -1,0 +1,39 @@
+---
+# yaml-language-server: $schema=https://kube-schemas.pages.dev/toolhive.stacklok.dev/mcpserver_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: immich-mcp
+spec:
+  groupRef:
+    name: mcp-tools
+  image: ghcr.io/miguelarios/immich-mcp:0.5.0@sha256:fb3aa0921fd630316e5be5f30ccc63ab14d60b51cefcda8e4c8d4ea9157c1132
+  transport: streamable-http
+  mcpPort: 3000
+  env:
+    - name: IMMICH_URL
+      value: http://immich.photos.svc.cluster.local:2283
+    - name: IMMICH_PUBLIC_URL
+      value: https://immich.nikola.wtf
+    - name: TZ
+      value: Europe/Belgrade
+  secrets:
+    - name: immich-mcp-secret
+      key: IMMICH_API_KEY
+  resources:
+    requests:
+      cpu: 10m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  podTemplateSpec:
+    spec:
+      containers:
+        - name: mcp
+          volumeMounts:
+            - name: tmpfs
+              mountPath: /tmp
+      volumes:
+        - name: tmpfs
+          emptyDir:
+            sizeLimit: 64Mi
