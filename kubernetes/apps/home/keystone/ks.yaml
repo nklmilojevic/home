@@ -33,6 +33,6 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CLAIM: keystone-data
-      KOPIUR_CAPACITY: 10Gi
+      KOPIUR_CAPACITY: 15Gi
       APP_UID: "0"
       APP_GID: "0"

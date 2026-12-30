@@ -68,9 +68,9 @@ spec:
                 - name: gpu
               requests:
                 cpu: 200m
-                memory: 2Gi
+                memory: 6Gi
               limits:
-                memory: 8Gi
+                memory: 12Gi
 
     configMaps:
       config:
@@ -96,18 +96,14 @@ spec:
               sync_postgres_password: true
 
             vision:
-              provider: openai-compatible
-              base_url: http://qwen35-4b-vision.ai.svc.cluster.local:8080/v1
-              model: qwen35-4b-vision
+              provider: openvino
+              model: qwen3-vl-4b
               structured_output: json_schema
               timeout_seconds: 75
               max_tokens: 220
               max_image_side: 960
               max_frames: 3
               max_concurrency: 1
-              extra_body:
-                chat_template_kwargs:
-                  enable_thinking: false
 
             acceleration:
               enabled: true
