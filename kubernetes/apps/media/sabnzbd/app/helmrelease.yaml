@@ -35,7 +35,7 @@ spec:
           app:
             image:
               repository: quay.io/nklmilojevic/sabnzbd
-              tag: 5.2.0@sha256:eccb1758b312e3718e8c2d2c1af863d12ad285eaaf4cbb6e9195cf55a3ac8199
+              tag: 5.2.1@sha256:4201b11be5bf13438684f52eeb0772bb7ffd5bd773e004157005ea45e40fe6be
 
             env:
               TZ: "Europe/Belgrade"
