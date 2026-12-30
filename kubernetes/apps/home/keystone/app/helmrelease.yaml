@@ -89,6 +89,7 @@ spec:
 
             device:
               hostname: keystone
+              mac: "74:AC:B9:02:A0:8C"
               mgmt_port: 8080
               discovery_enabled: true
               advertise_ip: 10.5.0.208
