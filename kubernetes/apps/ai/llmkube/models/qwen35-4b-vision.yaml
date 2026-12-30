@@ -4,7 +4,7 @@ kind: Model
 metadata:
   name: qwen35-4b-vision
 spec:
-  source: /Users/nkl/.omlx/models/qwen35-4b-vision
+  source: /Users/nkl/dev/var/omlx/models/qwen35-4b-vision
   format: mlx
   quantization: 4bit
   hardware:

@@ -48,4 +48,4 @@ spec:
       enabled: false
     modelSource:
       allowedHostPathRoots:
-        - /Users/nkl/.omlx/models
+        - /Users/nkl/dev/var/omlx/models
