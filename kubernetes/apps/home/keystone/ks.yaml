@@ -17,8 +17,6 @@ spec:
       namespace: miroir-system
     - name: multus-config
       namespace: network
-    - name: llmkube-models
-      namespace: ai
   path: ./kubernetes/apps/home/keystone/app
   prune: true
   sourceRef:

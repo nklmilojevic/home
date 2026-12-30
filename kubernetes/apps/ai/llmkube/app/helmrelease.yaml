@@ -46,6 +46,3 @@ spec:
         enabled: false
     modelCache:
       enabled: false
-    modelSource:
-      allowedHostPathRoots:
-        - /Users/nkl/dev/var/omlx/models
