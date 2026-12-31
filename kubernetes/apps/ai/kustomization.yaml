@@ -24,3 +24,4 @@ resources:
   - ./n8n-mcp/ks.yaml
   - ./runwall-mcp/ks.yaml
   - ./spotify-mcp/ks.yaml
+  - ./mac-studio-kvm-mcp/ks.yaml

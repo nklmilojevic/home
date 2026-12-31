@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/gateway.envoyproxy.io/backend_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: mac-studio-kvm
+spec:
+  endpoints:
+    - ip:
+        address: 10.50.0.26
+        port: 443
+  tls:
+    insecureSkipVerify: true

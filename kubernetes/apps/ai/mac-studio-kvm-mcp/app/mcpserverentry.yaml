@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://kube-schemas.pages.dev/toolhive.stacklok.dev/mcpserverentry_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServerEntry
+metadata:
+  name: mac-studio-kvm
+spec:
+  groupRef:
+    name: mcp-tools
+  remoteUrl: https://mac-studio-kvm.nikola.wtf/api/mcp
+  transport: streamable-http
+  allowPrivateEndpoint: true
+  headerForward:
+    addHeadersFromSecret:
+      - headerName: Authorization
+        valueSecretRef:
+          name: mac-studio-kvm-mcp-secret
+          key: AUTHORIZATION
