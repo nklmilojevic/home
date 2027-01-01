@@ -38,7 +38,7 @@ spec:
               allowPrivilegeEscalation: false
             image:
               repository: ghcr.io/tech7fox/asterisk-hass-addon
-              tag: latest@sha256:0a7bc9e15c43d087ae15072e01dfd32db78c2095fccd5f5ffa246b31046ad6ae
+              tag: latest@sha256:0dc16f27fa74841f8bb9ed6f291800d29acd4d85fd29468ea554947674bbce6f
             env:
               HA_URL: "https://hass.nikola.wtf"
             envFrom:
