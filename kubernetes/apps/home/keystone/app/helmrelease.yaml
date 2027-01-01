@@ -36,7 +36,7 @@ spec:
           app:
             image:
               repository: ghcr.io/seearms/keystone-aio
-              tag: 0.1.15-intel@sha256:12da06caf77711aa95b9b83ba4cf3f1bdf15bc7a590a9f728b0aab5b3902b6dd
+              tag: 0.1.16-intel@sha256:ebfe9ed562fe1a93d2cd9f8973dbbe32afcc2392b9568a6d4ec416165ab142fe
             env:
               TZ: Europe/Belgrade
               KEYSTONE_CONFIG: /config/config.yaml
