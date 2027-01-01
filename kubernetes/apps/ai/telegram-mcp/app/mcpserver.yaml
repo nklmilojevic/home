@@ -7,7 +7,7 @@ metadata:
 spec:
   groupRef:
     name: mcp-tools
-  image: ghcr.io/nklmilojevic/telegram-mcp:latest@sha256:eedceb4e42c739fe9558a49242eb4e2e7f7898cebef898f8099cdd4691d39885
+  image: ghcr.io/nklmilojevic/telegram-mcp:latest@sha256:686367ad04fc3c8c51ee5f1825798535563a3c75cee19bf3cd232981f4ea7e9e
   transport: streamable-http
   mcpPort: 8080
   env:
@@ -17,6 +17,8 @@ spec:
       value: 0.0.0.0:8080
     - name: TELEGRAM_DEFAULT_CHAT_ID
       value: "104243855"
+    - name: UPLOAD_BASE_URL
+      value: https://telegram-mcp.nikola.wtf
     - name: TZ
       value: Europe/Belgrade
   secrets:
@@ -27,7 +29,7 @@ spec:
       cpu: 10m
       memory: 32Mi
     limits:
-      memory: 128Mi
+      memory: 256Mi
   podTemplateSpec:
     spec:
       containers:
@@ -50,4 +52,4 @@ spec:
       volumes:
         - name: tmpfs
           emptyDir:
-            sizeLimit: 64Mi
+            sizeLimit: 256Mi
