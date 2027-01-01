@@ -25,3 +25,4 @@ resources:
   - ./runwall-mcp/ks.yaml
   - ./spotify-mcp/ks.yaml
   - ./mac-studio-kvm-mcp/ks.yaml
+  - ./telegram-mcp/ks.yaml

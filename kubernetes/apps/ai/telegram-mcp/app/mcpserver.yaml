@@ -1,0 +1,53 @@
+---
+# yaml-language-server: $schema=https://kube-schemas.pages.dev/toolhive.stacklok.dev/mcpserver_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: telegram-mcp
+spec:
+  groupRef:
+    name: mcp-tools
+  image: ghcr.io/nklmilojevic/telegram-mcp:latest@sha256:4ef0d4e55e3a0a90da620a2608b2b42fe6763042d6e025b91a1cc8c34e7ad96e
+  transport: streamable-http
+  mcpPort: 8080
+  env:
+    - name: MCP_TRANSPORT
+      value: http
+    - name: MCP_LISTEN_ADDR
+      value: 0.0.0.0:8080
+    - name: TELEGRAM_DEFAULT_CHAT_ID
+      value: "104243855"
+    - name: TZ
+      value: Europe/Belgrade
+  secrets:
+    - name: telegram-mcp-secret
+      key: TELEGRAM_BOT_TOKEN
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+  podTemplateSpec:
+    spec:
+      containers:
+        - name: mcp
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          volumeMounts:
+            - name: tmpfs
+              mountPath: /tmp
+      volumes:
+        - name: tmpfs
+          emptyDir:
+            sizeLimit: 64Mi
