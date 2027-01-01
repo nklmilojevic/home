@@ -7,7 +7,7 @@ metadata:
 spec:
   groupRef:
     name: mcp-tools
-  image: ghcr.io/nklmilojevic/telegram-mcp:latest@sha256:4ef0d4e55e3a0a90da620a2608b2b42fe6763042d6e025b91a1cc8c34e7ad96e
+  image: ghcr.io/nklmilojevic/telegram-mcp:latest@sha256:eedceb4e42c739fe9558a49242eb4e2e7f7898cebef898f8099cdd4691d39885
   transport: streamable-http
   mcpPort: 8080
   env:
