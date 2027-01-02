@@ -48,7 +48,7 @@ spec:
             - name: HA_URL
               value: *haUrl
             - name: HA_TOKEN_FILE
-              value: /run/secrets/ha_token
+              value: /run/ha-screenshot/ha_token
             - name: PORT
               value: "18080"
             - name: ALLOWED_HOSTS
@@ -77,7 +77,7 @@ spec:
             - name: screenshot-tmp
               mountPath: /tmp
             - name: screenshot-token
-              mountPath: /run/secrets
+              mountPath: /run/ha-screenshot
               readOnly: true
       volumes:
         - name: tmpfs
