@@ -11,7 +11,13 @@ spec:
   transport: streamable-http
   env:
     - name: HOMEASSISTANT_URL
-      value: http://home-assistant-app.home.svc.cluster.local:8123
+      value: &haUrl http://home-assistant-app.home.svc.cluster.local:8123
+    - name: ENABLE_BETA_FEATURES
+      value: "true"
+    - name: HAMCP_ENABLE_DASHBOARD_SCREENSHOT
+      value: "true"
+    - name: HAMCP_DASHBOARD_SCREENSHOT_ENGINE_URL
+      value: http://127.0.0.1:18080
   secrets:
     - name: ha-mcp-secret
       key: HOMEASSISTANT_TOKEN
@@ -28,5 +34,59 @@ spec:
           volumeMounts:
             - name: tmpfs
               mountPath: /tmp
+        - name: screenshot
+          image: ghcr.io/nischay-pro/ha-wpe-screenshot-engine:0.5.1@sha256:52458fff4bb5f11c23fe4873a80797bee97a3b3ff62323b56756c15077c5b4e1
+          # The Supervisor entrypoint requires root to read options and drop privileges.
+          # Kubernetes supplies the token file and runs the renderer unprivileged.
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              mkdir -p "$HOME" "$XDG_CACHE_HOME"
+              exec /usr/local/bin/wpe-screenshot-engine
+          env:
+            - name: HA_URL
+              value: *haUrl
+            - name: HA_TOKEN_FILE
+              value: /run/secrets/ha_token
+            - name: PORT
+              value: "18080"
+            - name: ALLOWED_HOSTS
+              value: "127.0.0.1"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 25m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 18080
+            periodSeconds: 30
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: screenshot-tmp
+              mountPath: /tmp
+            - name: screenshot-token
+              mountPath: /run/secrets
+              readOnly: true
       volumes:
         - name: tmpfs
+        - name: screenshot-tmp
+          emptyDir:
+            sizeLimit: 512Mi
+        - name: screenshot-token
+          secret:
+            secretName: ha-mcp-secret
+            items:
+              - key: HOMEASSISTANT_TOKEN
+                path: ha_token
